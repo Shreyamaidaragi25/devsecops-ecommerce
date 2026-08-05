@@ -41,8 +41,8 @@ pipeline {
                 dir('app/ecommerce-backend') {
                     sh '''
                         trivy fs \
-                        --format html \
-                        -o trivy-report.html \
+                        --severity HIGH, CRITICAL \
+                        --format table \
                         .
                     '''
                 }
