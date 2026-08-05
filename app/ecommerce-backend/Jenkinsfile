@@ -36,44 +36,48 @@ pipeline {
             }
         }
 
-	stage('Trivy Filesystem Scan') {
-    steps {
-        dir('app/ecommerce-backend') {
-            sh '''
-                trivy fs \
-                --format html \
-                -o trivy-report.html \
-                .
-            '''
-        }
-    }
-}
-        stage('Archive Artifact') {
-    steps {
-        archiveArtifacts artifacts: '''
-        app/ecommerce-backend/target/*.jar,
-        app/ecommerce-backend/trivy-report.html
-        ''', fingerprint: true
-    }
-}
-stage('Deploy to Nexus') {
-    steps {
-        dir('app/ecommerce-backend') {
-            withCredentials([usernamePassword(
-                credentialsId: 'nexus-creds',
-                usernameVariable: 'NEXUS_USER',
-                passwordVariable: 'NEXUS_PASS'
-            )]) {
-
-                configFileProvider([configFile(fileId: 'maven-settings', variable: 'MAVEN_SETTINGS')]) {
-
+        stage('Trivy Filesystem Scan') {
+            steps {
+                dir('app/ecommerce-backend') {
                     sh '''
-                        mvn deploy \
-                        -s $MAVEN_SETTINGS
+                        trivy fs \
+                        --format html \
+                        -o trivy-report.html \
+                        .
                     '''
                 }
             }
         }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'app/ecommerce-backend/target/*.jar,app/ecommerce-backend/trivy-report.html', fingerprint: true
+            }
+        }
+
+        // We'll enable this after we verify Maven settings
+        /*
+        stage('Deploy to Nexus') {
+            steps {
+                dir('app/ecommerce-backend') {
+                    withCredentials([usernamePassword(
+                        credentialsId: 'nexus-creds',
+                        usernameVariable: 'NEXUS_USER',
+                        passwordVariable: 'NEXUS_PASS'
+                    )]) {
+
+                        configFileProvider([configFile(
+                            fileId: 'maven-settings',
+                            variable: 'MAVEN_SETTINGS'
+                        )]) {
+
+                            sh 'mvn deploy -s $MAVEN_SETTINGS'
+
+                        }
+                    }
+                }
+            }
+        }
+        */
     }
-}
 }
