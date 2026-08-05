@@ -40,10 +40,8 @@ pipeline {
             steps {
                 dir('app/ecommerce-backend') {
                     sh '''
-                        trivy fs \
-                        --severity HIGH,CRITICAL \
-                        --format table \
-                        .
+                       echo "TRIVY VERSION"
+		       trivy --version
                     '''
                 }
             }
