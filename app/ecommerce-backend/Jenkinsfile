@@ -2,8 +2,12 @@ pipeline {
     agent any
 
     tools {
-        jdk 'jdk21'
-        maven 'maven3'
+        jdk 'JDK21'
+        maven 'Maven3'
+    }
+
+    environment {
+        SCANNER_HOME = tool 'SonarScanner'
     }
 
     stages {
@@ -18,6 +22,22 @@ pipeline {
             steps {
                 dir('app/ecommerce-backend') {
                     sh 'mvn clean package'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                dir('app/ecommerce-backend') {
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                        \$SCANNER_HOME/bin/sonar-scanner \
+                        -Dsonar.projectKey=ecommerce-backend \
+                        -Dsonar.projectName=ecommerce-backend \
+                        -Dsonar.sources=src \
+                        -Dsonar.java.binaries=target/classes
+                        """
+                    }
                 }
             }
         }
