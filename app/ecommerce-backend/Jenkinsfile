@@ -41,7 +41,7 @@ pipeline {
                 dir('app/ecommerce-backend') {
                     sh '''
                         trivy fs \
-                        --severity HIGH, CRITICAL \
+                        --severity HIGH,CRITICAL \
                         --format table \
                         .
                     '''
@@ -51,7 +51,7 @@ pipeline {
 
         stage('Archive Artifact') {
             steps {
-                archiveArtifacts artifacts: 'app/ecommerce-backend/target/*.jar,app/ecommerce-backend/trivy-report.html', fingerprint: true
+                archiveArtifacts artifacts: 'app/ecommerce-backend/target/*.jar', fingerprint: true
             }
         }
 
