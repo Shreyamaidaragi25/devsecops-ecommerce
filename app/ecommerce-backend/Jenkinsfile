@@ -35,6 +35,14 @@ pipeline {
                 }
             }
         }
+	stage('OWASP Dependency Check') {	
+	   steps {
+                dir('app/ecommerce-backend') {
+                    dependencyCheck additionalArguments: '--scan . --format XML --format HTML', odcInstallation: 'DependencyCheck'
+                    dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+                }
+           }
+        }
 
         stage('Archive Artifact') {
             steps {
