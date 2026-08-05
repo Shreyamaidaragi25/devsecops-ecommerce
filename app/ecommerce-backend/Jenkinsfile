@@ -31,11 +31,7 @@ pipeline {
                 dir('app/ecommerce-backend') {
                     withSonarQubeEnv('SonarQube') {
                         sh """
-                        \$SCANNER_HOME/bin/sonar-scanner \
-                        -Dsonar.projectKey=ecommerce-backend \
-                        -Dsonar.projectName=ecommerce-backend \
-                        -Dsonar.sources=src \
-                        -Dsonar.java.binaries=target/classes
+                        mvn sonar:sonar
                         """
                     }
                 }
