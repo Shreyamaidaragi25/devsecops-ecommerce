@@ -1,2 +1,5 @@
-com/devsecops/ecommerce/controller/HelloController.class
+com/devsecops/ecommerce/model/Product.class
+com/devsecops/ecommerce/controller/ProductController.class
 com/devsecops/ecommerce/EcommerceApplication.class
+com/devsecops/ecommerce/service/ProductService.class
+com/devsecops/ecommerce/controller/HelloController.class
