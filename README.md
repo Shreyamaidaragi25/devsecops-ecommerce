@@ -46,7 +46,6 @@ This project aims to demonstrate:
 
 - DevSecOps Best Practices
 - CI/CD Pipeline Automation
-- Shift-Left Security
 - Infrastructure as Code
 - GitOps Deployment Strategy
 - Kubernetes Orchestration
@@ -119,17 +118,6 @@ This project integrates Prometheus and Grafana to provide real-time observabilit
 
 ---
 
-# 🎥 Project Demo
-
-> *(Optional)*
-
-Add your demo video here.
-
-```
-https://your-demo-video-link
-```
-
----
 
 # 🏗 Architecture Diagram
 
@@ -214,7 +202,7 @@ Developer
 
 | Category | Technologies |
 |-----------|-------------|
-| Language | Java 17 |
+| Language | Java 21 |
 | Framework | Spring Boot |
 | Build Tool | Maven |
 | CI Tool | Jenkins |
@@ -322,7 +310,7 @@ Ensure the following tools are installed before proceeding.
 
 | Tool | Version |
 |------|---------|
-| Java | 17+ |
+| Java | 21 |
 | Maven | 3.8+ |
 | Git | Latest |
 | Docker | Latest |
@@ -986,7 +974,7 @@ This section showcases the successful implementation of each phase of the DevSec
 The Jenkins pipeline automates the complete CI/CD workflow, from source code checkout to Docker image creation and deployment.
 
 ```markdown
-![Jenkins](screenshots/01-jenkins-dashboard.png)
+![Jenkins Pipeline](screenshots/01-jenkins-success.png)
 ```
 
 ---
@@ -995,8 +983,15 @@ The Jenkins pipeline automates the complete CI/CD workflow, from source code che
 
 SonarQube performs static code analysis to identify bugs, vulnerabilities, security hotspots, and maintainability issues before deployment.
 
+
+##  Application Health Check
+
+This screenshot shows the application responding successfully after deployment.
+
+
 ```markdown
-![SonarQube](screenshots/02-sonarqube-analysis.png)
+![Application Health](screenshots/02-Application%20healthy.png)
+
 ```
 
 ---
@@ -1006,7 +1001,7 @@ SonarQube performs static code analysis to identify bugs, vulnerabilities, secur
 Trivy scans both the application filesystem and Docker image to detect known vulnerabilities and improve software security.
 
 ```markdown
-![Trivy](screenshots/03-trivy-scan.png)
+![Trivy Scan](screenshots/03-trivy-scan.png)
 ```
 
 ---
@@ -1016,7 +1011,7 @@ Trivy scans both the application filesystem and Docker image to detect known vul
 Docker packages the Spring Boot application into a portable container image, ensuring consistent deployments across environments.
 
 ```markdown
-![Docker](screenshots/04-docker-image.png)
+![Docker](screenshots/docker-localhost.png)
 ```
 
 ---
@@ -1026,27 +1021,23 @@ Docker packages the Spring Boot application into a portable container image, ens
 Kubernetes orchestrates container deployment, automatically managing scaling, networking, and self-healing capabilities.
 
 ```markdown
-![Kubernetes](screenshots/05-kubernetes-pods.png)
+![Kubernetes Pods](screenshots/04-kubernetes-pods.png)
+
+This screenshot shows the Kubernetes services running successfully.
+
+![Kubernetes Services](screenshots/05-kubernetes-pods.png)
 ```
 
 ---
 
-## 6️⃣ ArgoCD Synchronization
 
-ArgoCD continuously synchronizes Kubernetes with the GitHub repository, ensuring the cluster always reflects the desired state.
-
-```markdown
-![ArgoCD](screenshots/06-argocd-sync.png)
-```
-
----
 
 ## 7️⃣ Prometheus Monitoring
 
 Prometheus continuously collects infrastructure and application metrics for monitoring and alerting.
 
 ```markdown
-![Prometheus](screenshots/07-prometheus-targets.png)
+![Prometheus](screenshots/06-prometheus.png)
 ```
 
 ---
@@ -1056,7 +1047,7 @@ Prometheus continuously collects infrastructure and application metrics for moni
 Grafana visualizes Prometheus metrics through interactive dashboards, enabling proactive monitoring and troubleshooting.
 
 ```markdown
-![Grafana](screenshots/08-grafana-dashboard.png)
+![Grafana](screenshots/07-grafana.png)
 ```
 
 ---
@@ -1066,7 +1057,7 @@ Grafana visualizes Prometheus metrics through interactive dashboards, enabling p
 Final deployed Spring Boot E-Commerce application running successfully inside the Kubernetes cluster.
 
 ```markdown
-![Application](screenshots/09-ecommerce-application.png)
+![Application](screenshots/08-application.png)
 ```
 
 ---
@@ -1122,10 +1113,7 @@ Throughout the implementation of this project, several real-world issues were en
 | Docker image push failed | Logged into DockerHub and verified repository permissions. |
 | Kubernetes ImagePullBackOff | Corrected the Docker image name and ensured the latest image was pushed. |
 | Kubernetes CrashLoopBackOff | Reviewed pod logs using `kubectl logs` and fixed application configuration issues. |
-| Helm installation failed because resources already existed | Deleted conflicting Kubernetes resources before reinstalling the Helm release. |
 | ArgoCD application remained OutOfSync | Verified repository path, corrected manifests, and manually synchronized the application. |
-| Prometheus services inaccessible | Accessed services using `minikube service` or port-forwarding. |
-| Grafana login failed | Retrieved the admin password from the Kubernetes secret and logged in with the correct credentials. |
 | Git rejected large Minikube binaries | Removed the binary from Git history and updated `.gitignore`. |
 | Jenkins Docker permission denied | Added the Jenkins user to the Docker group and restarted the Jenkins service. |
 | Maven dependency resolution issues | Cleaned the local Maven repository and rebuilt the project. |
