@@ -48,6 +48,33 @@ pipeline {
                 }
             }
         }
+	stage('Build Docker Image') {
+    steps {
+        dir('app/ecommerce-backend') {
+            sh '''
+                docker build -t ecommerce-backend:v1 .
+            '''
+        }
+    }
+}
+	stage('Push Docker Image') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-creds',
+            usernameVariable: 'kuki25',
+            passwordVariable: 'Doc252525'
+        )]) {
+            sh '''
+                echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+
+                docker tag ecommerce-backend:v1 $DOCKER_USER/ecommerce-backend:v1
+
+                docker push $DOCKER_USER/ecommerce-backend:v1
+            '''
+        }
+    }
+}
+
 
         stage('Archive Artifact') {
             steps {
